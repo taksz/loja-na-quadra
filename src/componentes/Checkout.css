@@ -1,0 +1,40 @@
+.checkout {
+  width: min(100% - 32px, 520px); max-height: calc(100dvh - 32px); margin: auto;
+  border-radius: var(--raio-5); box-shadow: var(--sombra); overscroll-behavior: contain;
+}
+.checkout[open] { animation: modal-entra var(--t-medio) var(--curva); }
+.checkout__caixa { position: relative; display: grid; gap: 20px; padding: 32px; }
+.checkout__fechar { position: absolute; right: 12px; top: 12px; }
+.checkout h2 { padding-right: 40px; font-size: 32px; letter-spacing: -0.03em; }
+.checkout__aviso { padding: 12px; border-left: 3px solid var(--acento); border-radius: 0 var(--raio-1) var(--raio-1) 0; background: var(--papel-2); font-size: 14px; }
+
+.checkout__resumo { display: grid; gap: 4px; margin: 0; }
+.checkout__resumo div { display: flex; justify-content: space-between; }
+.checkout__resumo dd { margin: 0; font-family: var(--mono); font-size: 15px; font-variant-numeric: tabular-nums; }
+.checkout__total { padding-top: 8px; border-top: 1px solid var(--linha); font-size: 18px; font-weight: 500; }
+.checkout__total dd { font-size: 18px; }
+
+.checkout__form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.campo { display: grid; gap: 8px; align-content: start; }
+.campo--nome, .campo--email { grid-column: 1 / -1; }
+.campo label { font-size: 14px; font-weight: 500; }
+.campo input {
+  height: 48px; padding: 0 12px; border: 1px solid var(--borda-controle); border-radius: var(--raio-2); background: var(--branco);
+  transition: border-color var(--t-rapido) var(--curva);
+}
+.campo input:focus { border-color: var(--tinta); outline: none; }
+.campo input:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.campo input[aria-invalid='true'] { border-color: var(--erro); }
+.campo__ajuda { color: var(--tinta-3); font-size: 13px; }
+.campo .erro { margin: 0; }
+.checkout__enviar { grid-column: 1 / -1; margin-top: 4px; }
+
+.checkout__sucesso { display: grid; justify-items: start; gap: 16px; }
+.checkout__selo { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--tinta); color: var(--branco); }
+.checkout__sucesso p { color: var(--tinta-2); }
+.checkout__sucesso h2:focus { outline: none; }
+
+@media (max-width: 479px) {
+  .checkout__caixa { padding: 24px 20px; }
+  .checkout__form { grid-template-columns: 1fr; }
+}

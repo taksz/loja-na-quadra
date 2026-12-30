@@ -1,0 +1,26 @@
+.rodape { padding-top: 64px; background: var(--noite); color: var(--noite-texto); }
+.rodape__grade { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 48px; }
+.rodape__logo { width: 128px; margin-bottom: 16px; color: var(--noite-texto); }
+.rodape__marca p { max-width: 36ch; color: var(--noite-texto-2); }
+.rodape h2 { margin-bottom: 16px; color: var(--noite-texto-2); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.rodape ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.rodape :focus-visible { outline-color: var(--acento); }
+.rodape__aviso {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+  padding-block: 20px 28px; border-top: 1px solid var(--noite-linha); color: var(--noite-texto-2); font-size: 13px;
+}
+.rodape__creditos summary { cursor: pointer; }
+.rodape__movimento {
+  min-height: 32px; padding: 0 12px; border: 1px solid var(--noite-linha); border-radius: var(--raio-2);
+  background: transparent; color: var(--noite-texto-2); font-size: 13px;
+  transition: border-color var(--t-rapido) var(--curva), color var(--t-rapido) var(--curva);
+}
+.rodape__movimento:hover { border-color: var(--acento); color: var(--acento); }
+.rodape__creditos ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 13px; }
+
+@media (max-width: 767px) {
+  .rodape__grade { grid-template-columns: 1fr 1fr; }
+  .rodape__marca { grid-column: 1 / -1; }
+}

@@ -1,0 +1,57 @@
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: rgb(14 15 17 / 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--linha);
+}
+.topo__barra {
+  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 32px;
+  min-height: 63px;
+}
+.topo__logo { display: block; width: 92px; color: var(--tinta); }
+.topo__nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
+.topo__nav a {
+  padding-block: 8px; color: var(--tinta-2); font-size: 15px; font-weight: 500; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 4px) / 0 1px no-repeat;
+  transition: color var(--t-rapido) var(--curva), background-size var(--t-medio) var(--curva);
+}
+.topo__nav a:hover { color: var(--acento); background-size: 100% 2px; }
+
+.topo__busca { position: relative; width: min(320px, 32vw); }
+.topo__busca input {
+  width: 100%; height: 40px; padding: 0 12px 0 40px;
+  border: 1px solid var(--borda-controle); border-radius: var(--raio-2); background: var(--branco);
+  transition: border-color var(--t-rapido) var(--curva);
+}
+.topo__busca input::placeholder { color: var(--tinta-3); }
+.topo__busca input:focus { border-color: var(--tinta); outline: none; }
+.topo__busca input:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.topo__lupa {
+  position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 18px; height: 18px;
+  color: var(--tinta-3); pointer-events: none;
+}
+
+.topo__sacola {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px 0 12px;
+  border: 0; border-radius: var(--raio-2); background: transparent; font-size: 15px; font-weight: 500;
+  transition: background-color var(--t-rapido) var(--curva);
+}
+.topo__sacola:hover { background: var(--realce); }
+.topo__contador {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: var(--raio-1); background: var(--acento); color: var(--sobre-acento);
+  font-family: var(--mono); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.topo__contador[data-vazio='true'] { background: var(--realce); color: var(--tinta-2); }
+
+@media (max-width: 1199px) {
+  .topo__nav { display: none; }
+  .topo__barra { grid-template-columns: auto 1fr auto; }
+  .topo__busca { width: auto; }
+}
+@media (max-width: 639px) {
+  .topo__barra { grid-template-columns: 1fr auto; gap: 8px 12px; padding-block: 12px; }
+  .topo__busca { grid-column: 1 / -1; grid-row: 2; }
+  .topo__sacola-texto { display: none; }
+  .topo__logo { width: 84px; }
+}

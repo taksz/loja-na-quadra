@@ -1,0 +1,24 @@
+.marcas { overflow: hidden; padding-block: 20px; }
+.marcas__trilho { display: flex; width: max-content; animation: correr 32s linear infinite; }
+/* Para quando a pessoa aponta ou navega pelo teclado, para dar tempo de clicar. */
+.marcas:hover .marcas__trilho, .marcas:focus-within .marcas__trilho { animation-play-state: paused; }
+.marcas__lista { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+.marcas__lista li { display: flex; align-items: center; gap: 40px; padding-right: 40px; }
+.marcas__lista a {
+  display: inline-flex; align-items: flex-start; gap: 4px; white-space: nowrap;
+  color: var(--tinta); font-size: clamp(32px, 5vw, 72px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; text-decoration: none;
+  transition: opacity var(--t-rapido) var(--curva);
+}
+.marcas:hover .marcas__lista a { opacity: 0.45; }
+.marcas .marcas__lista a:hover, .marcas .marcas__lista a:focus-visible { opacity: 1; }
+.marcas__total { margin-top: 6px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.marcas__estrela { width: 28px; height: 28px; fill: currentColor; animation: girar-estrela 6s linear infinite; }
+
+@keyframes correr { to { transform: translateX(-50%); } }
+@keyframes girar-estrela { to { transform: rotate(360deg); } }
+
+@media (max-width: 639px) {
+  .marcas { padding-block: 16px; }
+  .marcas__lista li { gap: 24px; padding-right: 24px; }
+  .marcas__estrela { width: 20px; height: 20px; }
+}

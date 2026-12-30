@@ -1,0 +1,112 @@
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--altura-topo) + 16px); scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+/* Toque sem atraso de zoom e com um realce discreto no lugar do azul padrão. */
+a, button, input, select, label, summary { touch-action: manipulation; -webkit-tap-highlight-color: rgb(198 255 26 / 0.15); }
+h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+::selection { background: var(--acento); color: var(--sobre-acento); }
+
+/* Bloco verde-limão: texto escuro, botões escuros. */
+.acento-bloco {
+  --tinta: #0e0f11; --tinta-2: #2a3011; --tinta-3: #3b4319;
+  --linha: rgb(14 15 17 / 0.18); --realce: rgb(14 15 17 / 0.08); --foco: #0e0f11; --papel-2: #0e0f11;
+  background: var(--acento); color: var(--tinta);
+}
+
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+
+.conteudo { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pular {
+  position: absolute; left: 16px; top: -64px; z-index: 30;
+  padding: 12px 16px; border-radius: var(--raio-2); background: var(--acento); color: var(--sobre-acento);
+}
+.pular:focus { top: 12px; }
+
+.secao-titulo { font-size: clamp(36px, 5vw, 72px); letter-spacing: -0.035em; margin-bottom: 24px; }
+
+/* Números (preço, contagem, tamanho) em mono, com dígitos de mesma largura. */
+.preco { font-family: var(--mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.preco s { margin-left: 8px; color: var(--tinta-3); font-weight: 400; }
+.preco--promo { color: var(--erro); }
+
+/* Botão principal em verde-limão; hover clareia e sobe um pouco. */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px; border: 1px solid var(--acento); border-radius: var(--raio-2);
+  background: var(--acento); color: var(--sobre-acento); font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: background-color var(--t-rapido) var(--curva), border-color var(--t-rapido) var(--curva),
+    color var(--t-rapido) var(--curva), transform var(--t-medio) var(--curva), box-shadow var(--t-medio) var(--curva);
+}
+.botao:hover { background: var(--acento-2); border-color: var(--acento-2); transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(198 255 26 / 0.55); }
+.botao:active { transform: translateY(0) scale(0.98); }
+.botao--claro { background: transparent; border-color: var(--borda-controle); color: var(--tinta); }
+.botao--claro:hover { background: var(--realce); border-color: var(--tinta); box-shadow: none; }
+.botao:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.icone-botao {
+  display: inline-grid; place-items: center; width: 40px; height: 40px;
+  border: 0; border-radius: var(--raio-2); background: transparent; transition: background-color var(--t-rapido);
+}
+.icone-botao:hover { background: var(--realce); }
+
+.selo {
+  display: inline-block; padding: 4px 8px; border-radius: var(--raio-1);
+  background: var(--acento); color: var(--sobre-acento); font-family: var(--mono); font-size: 12px; font-weight: 600; line-height: 1.2;
+}
+.selo--promo { background: var(--erro); color: #0e0f11; }
+
+/* dialog nativo: modal e gaveta */
+dialog { padding: 0; border: 0; color: inherit; background: var(--papel); max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(0 0 0 / 0.65); backdrop-filter: blur(4px); }
+body:has(dialog[open]) { overflow: hidden; }
+
+/* Peça que voa até a sacola ao ser adicionada. */
+.voo {
+  position: fixed; z-index: 100; width: 64px; height: 80px; object-fit: cover; pointer-events: none;
+  border-radius: var(--raio-2); box-shadow: 0 0 0 2px var(--acento), 0 16px 32px -12px rgb(0 0 0 / 0.8);
+}
+
+/* Foto do cartão vira a foto do modal (View Transitions). */
+::view-transition-group(foto-peca) { animation-duration: 480ms; animation-timing-function: var(--curva); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--t-medio); }
+
+/* Revelação na rolagem (só depois que o JS marca a página com .revelar). */
+.revelar [data-revelar] { transition: clip-path 1000ms var(--curva); }
+.revelar [data-revelar]:not([data-visivel]) { clip-path: inset(0 0 100% 0 round var(--raio-4)); }
+.revelar [data-revelar][data-visivel] { clip-path: inset(0 0 0 0 round var(--raio-4)); }
+.revelar [data-subir] {
+  transition: opacity 800ms var(--curva), transform 800ms var(--curva);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.revelar [data-subir]:not([data-visivel]) { opacity: 0; transform: translateY(32px); }
+
+/* Botão "Pausar animações" do rodapé: para tudo que se mexe e mostra na hora o que esperava a rolagem. */
+html[data-movimento='pausado'] [data-subir] { opacity: 1 !important; transform: none !important; }
+html[data-movimento='pausado'] [data-revelar] { clip-path: none !important; }
+[data-movimento='pausado'] { scroll-behavior: auto; }
+[data-movimento='pausado'] *, [data-movimento='pausado'] *::before, [data-movimento='pausado'] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important; transition-delay: 0s !important;
+}

@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+  /* Preto de quadra à noite e verde-limão de marcação. */
+  --papel: #0e0f11;
+  --papel-2: #16171a;
+  --papel-3: #212226;
+  /* superfície de destaque (campos, etiquetas) e texto sobre fundo claro */
+  --branco: #1b1c20;
+  --tinta: #f2f3ee;
+  --tinta-2: #b8bab4;
+  --tinta-3: #8c8e88;
+  --linha: rgb(242 243 238 / 0.12);
+  --linha-forte: rgb(242 243 238 / 0.24);
+  /* borda de controles (campos, chips, tamanhos): 3,6:1 no fundo */
+  --borda-controle: #6b6d68;
+  --realce: rgb(242 243 238 / 0.08);
+  --acento: #c6ff1a;
+  --acento-2: #d9ff66;
+  --sobre-acento: #0e0f11;
+  --erro: #ff6b5e;
+  --foco: #c6ff1a;
+
+  /* Rodapé */
+  --noite: #08090a;
+  --noite-2: #141518;
+  --noite-linha: rgb(242 243 238 / 0.1);
+  --noite-texto: #f2f3ee;
+  --noite-texto-2: #a9aba5;
+
+  --fonte: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Raios: controles 8, cartões 12, painéis 16, janelas 20. Dentro de algo com padding, o raio diminui. */
+  --raio-1: 4px;
+  --raio-2: 8px;
+  --raio-3: 12px;
+  --raio-4: 16px;
+  --raio-5: 20px;
+  --raio: var(--raio-2);
+
+  --largura: 1360px;
+  --margem: clamp(16px, 4vw, 48px);
+  --secao: clamp(64px, 9vw, 128px);
+
+  /* Uma curva e três durações para o site inteiro. */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-rapido: 160ms;
+  --t-medio: 240ms;
+  --t-lento: 480ms;
+
+  --sombra: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  --altura-topo: 64px;
+}
+@media (max-width: 639px) {
+  :root { --altura-topo: 112px; }
+}

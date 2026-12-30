@@ -1,0 +1,79 @@
+.modal {
+  width: min(100% - 32px, 1040px); max-height: calc(100dvh - 32px); margin: auto; overflow: auto;
+  border-radius: var(--raio-5); box-shadow: var(--sombra); overscroll-behavior: contain;
+}
+.modal[open] { animation: modal-entra var(--t-medio) var(--curva); }
+@keyframes modal-entra { from { opacity: 0; transform: translateY(8px); } }
+
+.modal__caixa { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; }
+.modal__fechar { position: absolute; right: 12px; top: 12px; z-index: 1; background: var(--papel); }
+
+/* Galeria colada à borda da janela: 12 de margem, então a foto fica com 20 - 12 = 8 de raio. */
+.modal__galeria { display: grid; gap: 12px; align-content: start; padding: 12px; background: var(--papel-2); }
+.modal__foto { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--raio-2); background: var(--papel-3); }
+.modal__foto img { width: 100%; height: 100%; object-fit: cover; animation: foto-entra var(--t-medio) var(--curva); }
+@keyframes foto-entra { from { opacity: 0; } }
+.modal__miniaturas { display: grid; grid-template-columns: repeat(3, 72px); gap: 8px; }
+.modal__miniatura {
+  aspect-ratio: 1; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: var(--raio-2); background: var(--papel);
+  transition: border-color var(--t-rapido) var(--curva);
+}
+.modal__miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.modal__miniatura[aria-pressed='true'] { border-color: var(--tinta); }
+
+
+.modal__info { display: grid; gap: 16px; align-content: start; padding: 40px 32px 32px; }
+.modal__categoria { color: var(--tinta-3); font-family: var(--mono); font-size: 13px; }
+.modal__nome { padding-right: 40px; font-size: clamp(32px, 3.2vw, 44px); letter-spacing: -0.03em; }
+.modal__preco { font-size: 18px; }
+.modal__descricao { max-width: 48ch; color: var(--tinta-2); }
+
+.modal__grupo { margin: 4px 0 0; padding: 0; border: 0; }
+.modal__grupo legend { margin-bottom: 12px; padding: 0; font-size: 14px; font-weight: 500; }
+.modal__grupo legend strong { color: var(--tinta-2); font-weight: 400; }
+
+.modal__cores, .modal__tamanhos { display: flex; flex-wrap: wrap; gap: 8px; }
+.modal__cores input, .modal__tamanhos input { position: absolute; opacity: 0; pointer-events: none; }
+
+.modal__cor {
+  position: relative; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+  background: var(--cor); box-shadow: inset 0 0 0 1px rgb(242 243 238 / 0.35);
+}
+.modal__cor:has(:checked) { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.modal__cor:has(:focus-visible) { outline: 2px solid var(--foco); outline-offset: 3px; }
+
+.modal__tamanho {
+  position: relative; display: grid; place-items: center; min-width: 52px; height: 44px; padding: 0 12px;
+  border: 1px solid var(--borda-controle); border-radius: var(--raio-2); cursor: pointer;
+  font-family: var(--mono); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums;
+  transition: border-color var(--t-rapido) var(--curva), background-color var(--t-rapido) var(--curva), color var(--t-rapido) var(--curva);
+}
+.modal__tamanho:hover { border-color: var(--tinta); }
+.modal__tamanho:has(:checked) { background: var(--tinta); border-color: var(--tinta); color: var(--branco); }
+.modal__tamanho:has(:focus-visible) { outline: 2px solid var(--foco); outline-offset: 2px; }
+.modal__tamanho[data-esgotado='true'] {
+  cursor: not-allowed; color: var(--tinta-3); border-style: dashed;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--linha-forte) 50%, transparent calc(50% + 1px));
+}
+
+.erro { margin-top: 8px; color: var(--erro); font-size: 14px; font-weight: 500; }
+.modal__provar {
+  margin-top: 12px; padding: 0; border: 0; background: none; color: var(--tinta);
+  font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.modal__provar:hover { text-decoration-thickness: 2px; }
+.modal__provar:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.modal__adicionar { width: 100%; margin-top: 4px; }
+
+.modal__detalhes { margin: 8px 0 0; padding: 16px 0 0 20px; border-top: 1px solid var(--linha); color: var(--tinta-2); font-size: 14px; }
+
+@media (min-width: 768px) {
+  /* A foto fica à vista enquanto a pessoa mexe nas medidas. */
+  .modal__galeria { position: sticky; top: 0; align-self: start; }
+}
+@media (max-width: 767px) {
+  .modal { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .modal__caixa { grid-template-columns: 1fr; }
+  .modal__foto { aspect-ratio: 4 / 3; }
+  .modal__info { padding: 24px var(--margem) 32px; }
+}

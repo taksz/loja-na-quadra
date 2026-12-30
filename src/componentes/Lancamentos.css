@@ -1,0 +1,21 @@
+.lancamentos { padding-block: var(--secao) 0; }
+.lancamentos__topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.lancamentos__setas { display: flex; gap: 8px; margin-bottom: 24px; }
+.lancamentos__seta { border: 1px solid var(--borda-controle); }
+.lancamentos__seta-voltar { transform: scaleX(-1); }
+
+/* O trilho começa alinhado ao conteúdo e passa da margem direita, para mostrar que continua. */
+.lancamentos__trilho {
+  --recuo: max(var(--margem), (100% - var(--largura)) / 2);
+  /* relative: o texto só para leitor de tela (absoluto) fica preso dentro do trilho e não alarga a página */
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 22vw, 300px); gap: 24px;
+  list-style: none; margin: 0; padding: 0 var(--recuo) 8px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--recuo); scrollbar-width: none;
+}
+.lancamentos__trilho::-webkit-scrollbar { display: none; }
+.lancamentos__trilho > li { scroll-snap-align: start; }
+
+@media (max-width: 639px) {
+  .lancamentos__trilho { grid-auto-columns: 62vw; gap: 12px; }
+  .lancamentos__setas { display: none; }
+}
